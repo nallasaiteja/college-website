@@ -1,10 +1,11 @@
-# Render Blueprint — Merugu Junior College ERP (External PostgreSQL + Spring Boot + Next.js)
+# Render Blueprint — Merugu Junior College ERP (Full Stack)
 # Deploy via Render Dashboard -> New -> Blueprint -> Connect this repository.
-# Provide your external PostgreSQL credentials (e.g. Neon, Supabase, or an existing Render Postgres DB)
-# when prompted during Blueprint sync:
-#   DATABASE_URL      = jdbc:postgresql://<host>:5432/<database>?sslmode=require
-#   DATABASE_USER     = <db-username>
-#   DATABASE_PASSWORD = <db-password>
+
+databases:
+  - name: merugu-erp-db
+    databaseName: merugu_college_erp
+    user: merugu_erp
+    plan: free
 
 services:
   - type: web
@@ -15,12 +16,26 @@ services:
     plan: free
     healthCheckPath: /actuator/health
     envVars:
-      - key: DATABASE_URL
-        sync: false
+      - key: DATABASE_HOST
+        fromDatabase:
+          name: merugu-erp-db
+          property: host
+      - key: DATABASE_PORT
+        fromDatabase:
+          name: merugu-erp-db
+          property: port
+      - key: DATABASE_NAME
+        fromDatabase:
+          name: merugu-erp-db
+          property: database
       - key: DATABASE_USER
-        sync: false
+        fromDatabase:
+          name: merugu-erp-db
+          property: user
       - key: DATABASE_PASSWORD
-        sync: false
+        fromDatabase:
+          name: merugu-erp-db
+          property: password
       - key: JWT_SECRET
         generateValue: true
       - key: PAYMENT_WEBHOOK_SECRET
@@ -45,9 +60,6 @@ services:
       - key: NEXT_PUBLIC_USE_EXTERNAL_BACKEND
         value: "true"
       - key: NEXT_PUBLIC_API_BASE_URL
-        fromService:
-          type: web
-          name: merugu-erp-backend
-          property: host
+        value: https://merugu-erp-backend.onrender.com
       - key: DEMO_ACCOUNT_PASSWORD
         value: Merugu@2026

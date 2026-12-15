@@ -18,13 +18,24 @@ export async function POST(req: NextRequest) {
         ? rawBase
         : rawBase.includes(":")
         ? `http://${rawBase}`
-        : `https://${rawBase}`;
+        : rawBase.includes(".")
+        ? `https://${rawBase}`
+        : `https://${rawBase}.onrender.com`;
       const upstream = await fetch(`${apiBase}/api/v1/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
       });
-      const data = await upstream.json();
+      const text = await upstream.text();
+      let data: Record<string, unknown>;
+      try {
+        data = text ? JSON.parse(text) : {};
+      } catch {
+        return NextResponse.json(
+          { message: `Backend unavailable (HTTP ${upstream.status}). If on Render Free tier, wait ~30s and retry.` },
+          { status: upstream.status >= 400 ? upstream.status : 502 }
+        );
+      }
       return NextResponse.json(data, { status: upstream.status });
     }
 
