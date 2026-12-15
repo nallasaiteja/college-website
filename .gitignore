@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Next.js & Vite builds
+web/.next/
+web/out/
+desktop/dist/
+desktop/src-tauri/target/
+
+# Gradle & JVM / Android / iOS
+.gradle/
+build/
+*/build/
+*.iml
+.idea/
+local.properties
+iosApp/Pods/
+iosApp/DerivedData/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# OS & logs
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*

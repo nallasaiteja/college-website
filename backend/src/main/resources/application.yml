@@ -1,0 +1,49 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: merugu-junior-college-backend
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://${DATABASE_HOST:localhost}:${DATABASE_PORT:5432}/${DATABASE_NAME:merugu_college_erp}}
+    username: ${DATABASE_USER:postgres}
+    password: ${DATABASE_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+college:
+  jwt:
+    secret: ${JWT_SECRET:merugu-junior-college-dev-jwt-secret-32-bytes-minimum-2026}
+    expiration-seconds: ${JWT_EXPIRATION_SECONDS:3600}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000,http://localhost:1420,tauri://localhost}
+  storage:
+    mode: ${STORAGE_MODE:onprem-minio}
+    endpoint: ${STORAGE_ENDPOINT:http://localhost:9000}
+    bucket: ${STORAGE_BUCKET:college-documents}
+  payments:
+    key: ${PAYMENT_KEY:}
+    secret: ${PAYMENT_SECRET:}
+    webhook-secret: ${PAYMENT_WEBHOOK_SECRET:dev-webhook-secret-change-me}
+  ai:
+    provider: ${AI_PROVIDER:internal-sql-rag}
+    api-key: ${AI_API_KEY:}
+    model: ${AI_MODEL:gemini-2.5-flash}
+  notifications:
+    whatsapp-token: ${WHATSAPP_API_TOKEN:}
+    sms-api-key: ${SMS_API_KEY:}
+    smtp-host: ${SMTP_HOST:localhost}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
