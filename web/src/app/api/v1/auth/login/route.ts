@@ -60,6 +60,7 @@ export async function POST(req: NextRequest) {
       targetRoute,
       user: {
         ...account,
+        username,
         campusCode: campus.code,
         campusName: campus.name,
         deploymentMode: campus.deploymentMode,

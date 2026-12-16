@@ -21,37 +21,72 @@ export const CAMPUSES: CampusInfo[] = [
 
 export const ROLE_PERMISSIONS: Record<RoleCode, string[]> = {
   SUPER_ADMIN: [
-    "students.view", "students.create", "students.edit", "admissions.view", "admissions.approve",
-    "fees.view", "payments.create", "attendance.view", "attendance.create", "marks.view",
-    "marks.create", "crm.view", "crm.assign", "payroll.view", "payroll.process",
-    "assets.manage", "reports.view", "reports.export", "ai.query", "admin.manage",
+    "overview.view", "academics.view",
+    "students.view", "students.create", "students.edit", "certificates.issue",
+    "admissions.view", "admissions.approve",
+    "fees.view", "payments.create",
+    "attendance.view", "attendance.create", "attendance.threshold",
+    "marks.view", "marks.create",
+    "crm.view", "crm.edit", "crm.assign",
+    "payroll.view", "payroll.process",
+    "assets.manage",
+    "reports.view", "reports.export", "ai.query",
+    "notifications.view", "admin.manage",
   ],
   MANAGEMENT: [
+    "overview.view", "academics.view",
     "students.view", "admissions.view", "fees.view", "attendance.view", "marks.view",
-    "crm.view", "payroll.view", "assets.manage", "reports.view", "reports.export", "ai.query",
+    "crm.view", "payroll.view", "assets.manage",
+    "reports.view", "reports.export", "ai.query", "notifications.view",
   ],
   PRINCIPAL: [
-    "students.view", "students.create", "students.edit", "admissions.view", "admissions.approve",
-    "fees.view", "attendance.view", "attendance.create", "marks.view", "marks.create",
-    "crm.view", "payroll.view", "reports.view", "reports.export", "ai.query",
+    "overview.view", "academics.view",
+    "students.view", "students.create", "students.edit", "certificates.issue",
+    "admissions.view", "admissions.approve",
+    "fees.view",
+    "attendance.view", "attendance.create", "attendance.threshold",
+    "marks.view", "marks.create",
+    "crm.view", "payroll.view",
+    "reports.view", "reports.export", "ai.query", "notifications.view",
   ],
   ACCOUNTANT: [
-    "students.view", "fees.view", "payments.create", "payroll.view", "payroll.process",
-    "reports.view", "reports.export", "ai.query",
+    "overview.view",
+    "students.view", "fees.view", "payments.create",
+    "payroll.view", "payroll.process",
+    "reports.view", "reports.export", "ai.query", "notifications.view",
   ],
   HR_ADMIN: [
-    "students.view", "admissions.view", "payroll.view", "payroll.process", "reports.view", "ai.query",
+    "overview.view",
+    "payroll.view", "payroll.process",
+    "reports.view", "reports.export", "ai.query", "notifications.view",
   ],
   FACULTY: [
-    "students.view", "attendance.view", "attendance.create", "marks.view", "marks.create", "reports.view", "ai.query",
+    "academics.view",
+    "students.view",
+    "attendance.view", "attendance.create",
+    "marks.view", "marks.create",
+    "reports.view", "ai.query", "notifications.view",
   ],
   ADMISSION_AGENT: [
-    "admissions.view", "crm.view", "reports.view", "ai.query",
+    "admissions.view",
+    "crm.view", "crm.edit",
+    "reports.view", "ai.query", "notifications.view",
   ],
-  ASSET_MANAGER: ["assets.manage", "reports.view", "ai.query"],
-  PARENT: ["students.view", "attendance.view", "marks.view", "fees.view"],
-  STUDENT: ["students.view", "attendance.view", "marks.view", "fees.view"],
+  ASSET_MANAGER: [
+    "overview.view",
+    "assets.manage",
+    "reports.view", "ai.query", "notifications.view",
+  ],
+  PARENT: ["academics.view", "students.view", "attendance.view", "marks.view", "fees.view", "notifications.view"],
+  STUDENT: ["academics.view", "students.view", "attendance.view", "marks.view", "fees.view", "notifications.view"],
 };
+
+export function getHomeRouteForRole(role: RoleCode): string {
+  if (role === "STUDENT" || role === "PARENT") return "/portal/student";
+  if (role === "FACULTY") return "/portal/faculty";
+  if (role === "ADMISSION_AGENT") return "/portal/agent";
+  return "/dashboard";
+}
 
 export const DEMO_USERS: Record<
   string,
@@ -79,6 +114,14 @@ export const DEMO_USERS: Record<
     email: "accounts@merugujc.edu.in",
     role: "ACCOUNTANT",
     roleName: "Accountant",
+    portalType: "STAFF",
+  },
+  hr: {
+    id: "b0000001-0000-0000-0000-000000000008",
+    fullName: "Lakshmi Narayana (HR & Payroll Admin)",
+    email: "hr@merugujc.edu.in",
+    role: "HR_ADMIN",
+    roleName: "HR Admin",
     portalType: "STAFF",
   },
   faculty: {

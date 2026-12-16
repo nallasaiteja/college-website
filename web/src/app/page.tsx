@@ -10,6 +10,7 @@ const SANDBOX_ROLES = [
   { username: "superadmin", label: "Super Admin" },
   { username: "principal", label: "Principal" },
   { username: "accountant", label: "Accountant" },
+  { username: "hr", label: "HR Admin" },
   { username: "faculty", label: "Faculty" },
   { username: "agent", label: "Admission Agent" },
   { username: "student", label: "Student" },
